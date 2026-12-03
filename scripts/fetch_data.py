@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
-from urllib.request import ProxyHandler, build_opener
+from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,6 +17,15 @@ def check(path, entry):
     with path.open("rb") as source:
         if hashlib.file_digest(source, "sha256").hexdigest() != entry["sha256"]:
             raise ValueError(f"SHA-256 mismatch: {path}")
+
+
+def download_request(source):
+    github_raw = "https://raw.githubusercontent.com/"
+    if source.startswith(github_raw):
+        owner, repo, revision, path = source.removeprefix(github_raw).split("/", 3)
+        url = f"https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={revision}"
+        return Request(url, headers={"Accept": "application/vnd.github.raw+json"})
+    return Request(source)
 
 
 def main():
@@ -43,7 +52,7 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             print(f"Downloading {relative}", flush=True)
             with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".download-") as temp:
-                with opener.open(source, timeout=60) as response:
+                with opener.open(download_request(source), timeout=60) as response:
                     shutil.copyfileobj(response, temp, length=1024 * 1024)
                 temp.flush()
                 downloaded = Path(temp.name)
