@@ -20,6 +20,6 @@ python references/fetch_data.py --scope v2.2
 python references/fetch_data.py --scope all
 ```
 
-需要镜像时，在命令末尾加 `--hf-mirror`。单个文件失败时，脚本会报告路径并继续处理其余文件，重试会复用校验通过的本地文件。加 `--check` 只离线核对文件是否齐全、字节数和 SHA-256 是否与清单一致。 [下载脚本](references/fetch_data.py) · [数据清单](references/manifest.json)
+只整理 SciCode 原版和 Verified 两版时，用 `--scope core`。需要镜像时，在命令末尾加 `--hf-mirror`。单个文件失败时，脚本会报告路径并继续处理其余文件，重试会复用校验通过的本地文件。加 `--check` 只离线核对文件是否齐全、字节数和 SHA-256 是否与清单一致。 [下载脚本](references/fetch_data.py) · [数据清单](references/manifest.json)
 
 模型接口配置和运行方式见[评测说明](evaluation/README.md)。
