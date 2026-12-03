@@ -8,4 +8,18 @@
 | [SciCode / SciCode-Verified](references/scicode/README.md) | 两个上游项目的论文、数据、版本和代码来源 |
 | [本仓库评测](evaluation/README.md) | AutoSciCode 自己写的首答评测脚本、运行命令和试测结果 |
 
-飞数接口已配置在本机忽略的 `.env`，从仓库根目录执行 `source .env` 即可加载。答卷和逐题评分保存在本机 `work/`。
+## 克隆后下载数据
+
+在仓库根目录运行。下载只需 Python 3.11+，数据会放到各参考项目的 `data/` 下。
+
+```bash
+# 跑 SciCode-Verified 首答基线所需的数据，约 1.11 GB
+python references/fetch_data.py --scope v2.2
+
+# 下载清单中的全部数据，约 3.33 GB，含原版 SciCode 和其他参考数据
+python references/fetch_data.py --scope all
+```
+
+需要镜像时，在命令末尾加 `--hf-mirror`。脚本会复用校验通过的本地文件。加 `--check` 只离线核对文件是否齐全、字节数和 SHA-256 是否与清单一致。 [下载脚本](references/fetch_data.py) · [数据清单](references/manifest.json)
+
+模型接口配置和运行方式见[评测说明](evaluation/README.md)。

@@ -7,8 +7,8 @@
 在仓库根目录执行。需要 Python 3.11+ 和 Docker。飞数配置由本地 `.env` 提供。
 
 ```bash
-source .env
 python references/fetch_data.py --scope v2.2
+source .env
 docker build -t autoscicode:cpu -f evaluation/Dockerfile evaluation
 python evaluation/scicode.py --version v2.2 --problem 5 8 9 18 \
   --disable-thinking --out work/verified-v22-smoke
