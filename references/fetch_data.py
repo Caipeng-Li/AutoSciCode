@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -29,6 +30,21 @@ def download_request(source):
     return Request(source)
 
 
+def download(path, entry, opener, hf_mirror):
+    source = entry["source"]
+    if hf_mirror and source.startswith("https://huggingface.co/"):
+        source = entry.get("transfer_source", source.replace("https://huggingface.co/", "https://hf-mirror.com/", 1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".download-") as temp:
+        with opener.open(download_request(source), timeout=60) as response:
+            shutil.copyfileobj(response, temp, length=1024 * 1024)
+        temp.flush()
+        downloaded = Path(temp.name)
+        check(downloaded, entry)
+        downloaded.chmod(0o644)
+        path.hardlink_to(downloaded)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scope", choices=("v2", "v2.2", "core", "all"), default="core")
@@ -37,6 +53,7 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((ROOT / "references" / "manifest.json").read_text())
     opener = build_opener(ProxyHandler({}))
+    failures = 0
     for entry in manifest["files"]:
         relative = entry["path"]
         if args.scope == "core" and not relative.startswith(SCICODE_DATA):
@@ -44,23 +61,19 @@ def main():
         if args.scope in ("v2", "v2.2") and not relative.startswith(f"{SCICODE_DATA}verified/{args.scope}/"):
             continue
         path = ROOT / relative
-        if path.exists() or args.check:
-            check(path, entry)
-        else:
-            source = entry["source"]
-            if args.hf_mirror and source.startswith("https://huggingface.co/"):
-                source = entry.get("transfer_source", source.replace("https://huggingface.co/", "https://hf-mirror.com/", 1))
-            path.parent.mkdir(parents=True, exist_ok=True)
-            print(f"Downloading {relative}", flush=True)
-            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".download-") as temp:
-                with opener.open(download_request(source), timeout=60) as response:
-                    shutil.copyfileobj(response, temp, length=1024 * 1024)
-                temp.flush()
-                downloaded = Path(temp.name)
-                check(downloaded, entry)
-                downloaded.chmod(0o644)
-                path.hardlink_to(downloaded)
+        try:
+            if path.exists() or args.check:
+                check(path, entry)
+            else:
+                print(f"Downloading {relative}", flush=True)
+                download(path, entry, opener, args.hf_mirror)
+        except (OSError, ValueError) as error:
+            failures += 1
+            print(f"{relative}: {error}", file=sys.stderr, flush=True)
+            continue
         print(f"Verified {relative}", flush=True)
+    if failures:
+        parser.exit(1, f"{failures} file(s) could not be retrieved or verified.\n")
 
 
 if __name__ == "__main__":
