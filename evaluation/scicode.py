@@ -15,6 +15,8 @@ from urllib.request import ProxyHandler, Request, build_opener
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+SCICODE_REFERENCE = ROOT / "references" / "scicode"
+EVALUATION = Path(__file__).resolve().parent
 CODE_BLOCK = re.compile(r"^```(?:python3?|py)?[ \t]*\r?\n(.*?)^```[ \t]*$", re.IGNORECASE | re.MULTILINE | re.DOTALL)
 
 
@@ -23,7 +25,7 @@ def write(path, value):
 
 
 def load_release(version):
-    folder = ROOT / "data" / "scicode-verified" / version
+    folder = SCICODE_REFERENCE / "data" / "verified" / version
     manifest = json.loads((folder / "manifest.json").read_text())
     paths = [folder / "problems_test.jsonl", folder / "test_data_cleaned.h5"]
     hashes = {}
@@ -110,8 +112,8 @@ def grade_step(args, step, problem, code, targets):
             "--env", "OPENBLAS_NUM_THREADS=1", "--env", "OMP_NUM_THREADS=1",
             "--env", "MPLCONFIGDIR=/tmp/matplotlib", "--env", "PYTHONDONTWRITEBYTECODE=1",
             "--mount", f"type=bind,src={folder},dst=/step,readonly",
-            "--mount", f"type=bind,src={ROOT / 'vendor'},dst=/vendor,readonly",
-            "--mount", f"type=bind,src={ROOT / 'benchmark' / 'grade_step.py'},dst=/grade_step.py,readonly",
+            "--mount", f"type=bind,src={SCICODE_REFERENCE / 'upstream'},dst=/vendor,readonly",
+            "--mount", f"type=bind,src={EVALUATION / 'grade_step.py'},dst=/grade_step.py,readonly",
             "--mount", f"type=bind,src={targets},dst=/targets.h5,readonly",
             "--entrypoint", "python", args.image, "/grade_step.py",
         ]
@@ -190,7 +192,7 @@ def main():
     endpoint = os.environ.get("OPENAI_BASE_URL")
     key = os.environ.get("OPENAI_API_KEY", "")
     if not endpoint or not args.model:
-        parser.error("Set OPENAI_BASE_URL and OPENAI_MODEL in the environment, or pass --model.")
+        parser.error("Load the local .env, or provide OPENAI_BASE_URL and a model explicitly.")
     endpoint = endpoint.rstrip("/") + "/chat/completions"
     problems, targets, hashes = load_release(args.version)
     selected = [problems[pid] for pid in dict.fromkeys(args.problem) if pid in problems]

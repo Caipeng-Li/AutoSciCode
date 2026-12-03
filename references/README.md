@@ -1,4 +1,21 @@
-# 科学编程题生成 Benchmark 阅读清单
+# 参考项目与阅读清单
+
+此目录集中保存上游项目资料、论文与数据出处。先从 [SciCode 与 SciCode-Verified](scicode/README.md) 核对题包结构、版本和评分材料。本仓库实现的解题基线记录在 [evaluation](../evaluation/README.md)。
+
+## 本地资料
+
+| 项目 | 本地论文与数据 | 来源 |
+|---|---|---|
+| SciCode、SciCode-Verified | [版本、题面、测试目标、缺陷记录和论文](scicode/README.md) | [SciCode](https://github.com/scicode-bench/SciCode) · [SciCode-Verified](https://github.com/flyingwagner/scicode-verified) |
+| SciWalker | [PDF](sciwalker/SciWalker_2609.30054.pdf) · [算子目录示例、格式 Schema 和许可证](sciwalker/data/) | [论文](https://arxiv.org/html/2609.30054v1) · [作者代码](https://github.com/lichenx1/SciWalker) |
+| SciCodePile | [PDF](scicodepile/SciCodePile_2607.19104.pdf) · [人工审查过的 200 条可执行记录](scicodepile/data/) | [论文](https://arxiv.org/html/2607.19104v1) · [数据集](https://huggingface.co/datasets/SciCodePile/SciCode-Runnable-Benchmark-Reviewed) |
+| AutoSDT | [PDF](autosdt/AutoSDT_2506.08140.pdf) · [含许可证字段的 5,148 条发布记录](autosdt/data/) | [论文](https://aclanthology.org/2025.emnlp-main.1546/) · [数据集](https://huggingface.co/datasets/osunlp/AutoSDT-5K) |
+| BenchEvolver | [PDF](papers/BenchEvolver_2606.01286v1.pdf) · SciCode 配置与种子适配器见上游 | [论文](https://arxiv.org/html/2606.01286v1) · [作者代码](https://github.com/thu-wyz/BenchEvolver) |
+| NexForge | [存档 PDF](papers/NexForge_2607.14186.pdf) | [论文 v6](https://arxiv.org/html/2607.14186v6) |
+| Imaging-101 | [PDF](papers/Imaging-101_2607.10789.pdf) | [论文](https://arxiv.org/abs/2607.10789) |
+| ScienceAgentBench | [PDF](papers/ScienceAgentBench_2410.05080.pdf) | [论文](https://arxiv.org/abs/2410.05080) |
+
+[清单](manifest.json)记录数据的上游版本、字节数和 SHA-256，包括 BenchEvolver 的固定 SciCode 实现入口。论文 PDF 与上游数据是本地资料，克隆后可按表中来源取得论文，在仓库根目录运行 `python references/fetch_data.py --scope all` 补齐数据。
 
 更新于 2026-12-03。先读 SciCode 和 SciCode-Verified，确定题包和评测的证据要求，再读 SciWalker、BenchEvolver 和 NexForge，比较三种生成条件下如何构造、验证和筛选任务。
 

@@ -1,4 +1,4 @@
-"""Download missing releases listed in data/manifest.json and verify their hashes."""
+"""Download missing reference data and verify their hashes."""
 
 import argparse
 import hashlib
@@ -9,6 +9,7 @@ import tempfile
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
+SCICODE_DATA = "references/scicode/data/"
 
 
 def check(path, entry):
@@ -34,13 +35,13 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify local files without downloading.")
     parser.add_argument("--hf-mirror", action="store_true", help="Use hf-mirror.com for HF assets.")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "data" / "manifest.json").read_text())
+    manifest = json.loads((ROOT / "references" / "manifest.json").read_text())
     opener = build_opener(ProxyHandler({}))
     for entry in manifest["files"]:
         relative = entry["path"]
-        if args.scope == "core" and not relative.startswith(("data/scicode/", "data/scicode-verified/")):
+        if args.scope == "core" and not relative.startswith(SCICODE_DATA):
             continue
-        if args.scope in ("v2", "v2.2") and not relative.startswith(f"data/scicode-verified/{args.scope}/"):
+        if args.scope in ("v2", "v2.2") and not relative.startswith(f"{SCICODE_DATA}verified/{args.scope}/"):
             continue
         path = ROOT / relative
         if path.exists() or args.check:

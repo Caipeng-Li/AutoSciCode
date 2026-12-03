@@ -1,6 +1,5 @@
-/data/*
-!/data/manifest.json
-/papers/*.pdf
+/references/*/data/
+/references/**/*.pdf
 /work/
 /.env
 /.venv/
