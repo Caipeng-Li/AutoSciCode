@@ -1,0 +1,132 @@
+{
+  "files": [
+    {
+      "path": "data/scicode/problems_dev.jsonl",
+      "bytes": 279558,
+      "sha256": "193968aff23b7ed931c8f6d196b611e2f6694adb49e6cc085444a60ad2fc4f7b",
+      "source": "https://huggingface.co/datasets/SciCode1/SciCode/resolve/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl"
+    },
+    {
+      "path": "data/scicode/problems_test.jsonl",
+      "bytes": 933500,
+      "sha256": "38797fef78f434720be6d053b4f3a86839d6f8ea5fb9115450677cd3a6edf81d",
+      "source": "https://huggingface.co/datasets/SciCode1/SciCode/resolve/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_test.jsonl"
+    },
+    {
+      "path": "data/scicode/test_data.h5",
+      "bytes": 1049345865,
+      "sha256": "48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890",
+      "source": "https://huggingface.co/datasets/Srimadh/Scicode-test-data-h5/resolve/72c247d3a8410921b2e848e046d71ed63d9a0ddb/test_data.h5",
+      "upstream_md5": "96d5d815aee54434deba01eb27646f22"
+    },
+    {
+      "path": "data/scicode-verified/matched-original/problems_test.jsonl",
+      "bytes": 932773,
+      "sha256": "8774636a6bdc7c6d0af4f67ac31dc5d421b86dcaea4065e9978d569274a2c481",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/0b40bd4a3a8a7820cd7eac68f1dbee590bac69b4/eval_clean/data_original/problems_test.jsonl",
+      "upstream_md5": "d2d1ae6032a4acff2e728f98b2d089cd"
+    },
+    {
+      "path": "data/scicode-verified/v2/problems_test.jsonl",
+      "bytes": 947776,
+      "sha256": "427771cb8bceb5058e8b510af0ee2c8210827a1491e0cdf8e6db56d4ed1440ba",
+      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/eea11a866be6860725258702b39ef8651ed26abd/data/problems_test.jsonl",
+      "upstream_md5": "5c604d8dbf52642bd94e13b92c8f52eb"
+    },
+    {
+      "path": "data/scicode-verified/v2/test_data_cleaned.h5",
+      "bytes": 1108078257,
+      "sha256": "8fb6e575b7b6dda5e48b04dea338fc6af4fe185774b8f19221c96945df9b4142",
+      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/eea11a866be6860725258702b39ef8651ed26abd/test_data_cleaned.h5",
+      "upstream_md5": "2b41a7df40ddc23ce651ec05b8ecb6f8"
+    },
+    {
+      "path": "data/scicode-verified/v2/manifest.json",
+      "bytes": 2667,
+      "sha256": "5e17afe722e127d120d6e48793cdf0379d430068eea8efb94a25503c6b3e83f9",
+      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/eea11a866be6860725258702b39ef8651ed26abd/manifest.json"
+    },
+    {
+      "path": "data/scicode-verified/v2/audit/defects.json",
+      "bytes": 433889,
+      "sha256": "756e97cd50cca2cac0d6d2eb4f3e817fd6794f21a9b57647c220e830f69c9a2a",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/0b40bd4a3a8a7820cd7eac68f1dbee590bac69b4/analysis/defects.json"
+    },
+    {
+      "path": "data/scicode-verified/v2/audit/flawed_steps.json",
+      "bytes": 22992,
+      "sha256": "254dee7fd371142385b22e9fe2ea324cf4cc15dc7e87f691af78056765c0ae3d",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/0b40bd4a3a8a7820cd7eac68f1dbee590bac69b4/analysis/flawed_steps.json"
+    },
+    {
+      "path": "data/scicode-verified/v2.2/problems_test.jsonl",
+      "bytes": 951750,
+      "sha256": "542b368f3f17fcb92c6159907c10f8e3ca050681d2c826188ae7e3dfc6726b8d",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/a7b0a308b99cb010e51bfdee535059c3ebe5e8b0/scicode_verified/problems_test.jsonl",
+      "upstream_md5": "e107a70b4de390c25852348c19567d33"
+    },
+    {
+      "path": "data/scicode-verified/v2.2/test_data_cleaned.h5",
+      "bytes": 1108078257,
+      "sha256": "5a14b78836ffaed66c1be6e93c76679597d577a53a550cef8a6ff4c4d7e8a157",
+      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/v2.2/test_data_cleaned.h5",
+      "upstream_md5": "32c5602f2bf08393f917f03ff0b80d40",
+      "transfer_source": "https://hf-mirror.com/datasets/shhu2001/SciCode-Verified/resolve/v2.2/test_data_cleaned.h5"
+    },
+    {
+      "path": "data/scicode-verified/v2.2/manifest.json",
+      "bytes": 2718,
+      "sha256": "ec7a850a5922f866009a40f23c1b6599fe2bf6c9338290d67bd45ec797417cd1",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/a7b0a308b99cb010e51bfdee535059c3ebe5e8b0/scicode_verified/manifest.json"
+    },
+    {
+      "path": "data/scicodepile/runnable-reviewed/alignment_humaneval_runnable_benchmark_reviewed_primary.jsonl",
+      "bytes": 2382898,
+      "sha256": "9852e7f047868a935858e89893965f495e2c5ed3486731a17689687165469cb0",
+      "source": "https://huggingface.co/datasets/SciCodePile/SciCode-Runnable-Benchmark-Reviewed/resolve/9afb3a95c7fa8e470119cf6f74b44ec735c5a95b/data/alignment_humaneval_runnable_benchmark_reviewed_primary.jsonl"
+    },
+    {
+      "path": "data/autosdt/AutoSDT_5k_with_license.json",
+      "bytes": 61366662,
+      "sha256": "b98ff415f0cf1827546359b5bf850e6097a8b63baf2bd27909cbf87a85fa4d88",
+      "source": "https://huggingface.co/datasets/osunlp/AutoSDT-5K/resolve/659b60f3fabdfc5d6b80ef08176f602f4cfb24a6/AutoSDT_5k_with_license.json"
+    },
+    {
+      "path": "data/sciwalker/operator_catalog.schema.json",
+      "bytes": 2288,
+      "sha256": "273d38bbbf0994e816b4255ab1ae1824b21d70480bbae636ea3a43183e866d77",
+      "source": "https://raw.githubusercontent.com/lichenx1/SciWalker/72483782aa69abbc086bc5e065e9077d37fdfe8c/resources/operator_catalog.schema.json"
+    },
+    {
+      "path": "data/sciwalker/relativity_gravitation.jsonl",
+      "bytes": 3935,
+      "sha256": "2cb94497a741ef3dc2a26e34b3588ae15ba65183bde664f93d4fbfb728be5dd8",
+      "source": "https://raw.githubusercontent.com/lichenx1/SciWalker/72483782aa69abbc086bc5e065e9077d37fdfe8c/resources/relativity_gravitation.jsonl"
+    },
+    {
+      "path": "data/sciwalker/scicode_schema.json",
+      "bytes": 6086,
+      "sha256": "4834358a787db9ebb6730bed00cc91346c3629f2f9454167158ce3ddc3b0b995",
+      "source": "https://raw.githubusercontent.com/lichenx1/SciWalker/72483782aa69abbc086bc5e065e9077d37fdfe8c/resources/scicode_schema.json"
+    },
+    {
+      "path": "data/sciwalker/LICENSE",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "source": "https://raw.githubusercontent.com/lichenx1/SciWalker/72483782aa69abbc086bc5e065e9077d37fdfe8c/LICENSE"
+    }
+  ],
+  "reference_sources": [
+    {
+      "name": "BenchEvolver SciCode",
+      "revision": "0624b1ae9397eb150bc0885427c012876de180fd",
+      "source": "https://github.com/thu-wyz/BenchEvolver/tree/0624b1ae9397eb150bc0885427c012876de180fd",
+      "paths": [
+        "configs/scicode.yaml",
+        "benchevolver/seeds/scicode.py",
+        "benchevolver/scicode_runtime.py"
+      ],
+      "artifact": "Source and configuration for SciCode. The published dataset link is LiveCodeBench-Plus."
+    }
+  ]
+}

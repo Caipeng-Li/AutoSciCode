@@ -1,0 +1,7 @@
+/data/*
+!/data/manifest.json
+/papers/*.pdf
+/work/
+/.env
+/.venv/
+__pycache__/
