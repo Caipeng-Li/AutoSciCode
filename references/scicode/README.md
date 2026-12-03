@@ -13,7 +13,7 @@ SciCode 是科学家整理的 Python 科研解题基准，使用有依赖关系�
 
 Verified 的正式评测集含 64 个主问题和 287 个计分子问题。13.6、62.1 和 76.3 的官方固定函数只作为后续步骤的上下文。复现时将数据版本、题面 JSONL、HDF5 和依赖环境一并记录。使用公开题调试评测后，应另用新题检验泛化。[SciCode 官方仓库](https://github.com/scicode-bench/SciCode) · [SciCode 数据](https://huggingface.co/datasets/SciCode1/SciCode) · [SciCode-Verified 官方仓库](https://github.com/flyingwagner/scicode-verified) · [Verified 版本化数据](https://huggingface.co/datasets/shhu2001/SciCode-Verified)
 
-[本仓库资料清单](../manifest.json)记录逐文件来源、版本、字节数和 SHA-256。在仓库根目录运行 `python references/fetch_data.py --scope core` 补齐两套数据。可用 `--scope v2` 或 `--scope v2.2` 只获取一版，`--check` 仅校验本地文件，`--hf-mirror` 选用 Hugging Face 镜像。
+[本仓库资料清单](../manifest.json)记录逐文件来源、版本、字节数和 SHA-256。原版题面从 SciCode 的固定历史提交下载。该提交的 `problems_all.jsonl` 对应 Hugging Face 的 `problems_test.jsonl`，两处文件的 SHA-256 一致。本地沿用 `problems_test.jsonl`。在仓库根目录运行 `python references/fetch_data.py --scope core` 补齐两套数据。可用 `--scope v2` 或 `--scope v2.2` 只获取一版，`--check` 仅校验本地文件，`--hf-mirror` 选用 Hugging Face 镜像。[SciCode 历史数据目录](https://github.com/scicode-bench/SciCode/tree/69a8cfc829fe8788a426ce8b5de6292366dce7ef/eval/data)
 
 ## 评分来源
 

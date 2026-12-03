@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import shutil
@@ -67,7 +68,7 @@ def main():
             else:
                 print(f"Downloading {relative}", flush=True)
                 download(path, entry, opener, args.hf_mirror)
-        except (OSError, ValueError) as error:
+        except (HTTPException, OSError, ValueError) as error:
             failures += 1
             print(f"{relative}: {error}", file=sys.stderr, flush=True)
             continue

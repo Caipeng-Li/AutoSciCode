@@ -4,13 +4,13 @@
       "path": "references/scicode/data/original/problems_dev.jsonl",
       "bytes": 279558,
       "sha256": "193968aff23b7ed931c8f6d196b611e2f6694adb49e6cc085444a60ad2fc4f7b",
-      "source": "https://huggingface.co/datasets/SciCode1/SciCode/resolve/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_dev.jsonl"
+      "source": "https://raw.githubusercontent.com/scicode-bench/SciCode/69a8cfc829fe8788a426ce8b5de6292366dce7ef/eval/data/problems_dev.jsonl"
     },
     {
       "path": "references/scicode/data/original/problems_test.jsonl",
       "bytes": 933500,
       "sha256": "38797fef78f434720be6d053b4f3a86839d6f8ea5fb9115450677cd3a6edf81d",
-      "source": "https://huggingface.co/datasets/SciCode1/SciCode/resolve/4510f6a6aa27c43fad7b43da2c59602a86e88480/problems_test.jsonl"
+      "source": "https://raw.githubusercontent.com/scicode-bench/SciCode/69a8cfc829fe8788a426ce8b5de6292366dce7ef/eval/data/problems_all.jsonl"
     },
     {
       "path": "references/scicode/data/original/test_data.h5",
@@ -30,7 +30,7 @@
       "path": "references/scicode/data/verified/v2/problems_test.jsonl",
       "bytes": 947776,
       "sha256": "427771cb8bceb5058e8b510af0ee2c8210827a1491e0cdf8e6db56d4ed1440ba",
-      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/eea11a866be6860725258702b39ef8651ed26abd/data/problems_test.jsonl",
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/0b40bd4a3a8a7820cd7eac68f1dbee590bac69b4/scicode_verified/problems_test.jsonl",
       "upstream_md5": "5c604d8dbf52642bd94e13b92c8f52eb"
     },
     {
@@ -44,7 +44,7 @@
       "path": "references/scicode/data/verified/v2/manifest.json",
       "bytes": 2667,
       "sha256": "5e17afe722e127d120d6e48793cdf0379d430068eea8efb94a25503c6b3e83f9",
-      "source": "https://huggingface.co/datasets/shhu2001/SciCode-Verified/resolve/eea11a866be6860725258702b39ef8651ed26abd/manifest.json"
+      "source": "https://raw.githubusercontent.com/flyingwagner/scicode-verified/0b40bd4a3a8a7820cd7eac68f1dbee590bac69b4/scicode_verified/manifest.json"
     },
     {
       "path": "references/scicode/data/verified/v2/audit/defects.json",
