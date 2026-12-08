@@ -1,0 +1,25 @@
+{
+  "repo_id": "starpacker52/imaging-101",
+  "dataset_revision": "a9de559b54849a25988a8a0d8a5e869063a5a7a3",
+  "asset_manifest_commit": "a45c57f70bf1ce53d4d347bab35c3d1cc176d8c6",
+  "files": [
+    {
+      "path": "tasks/ct_poisson_lowdose/data/ground_truth.npz",
+      "size": 524556,
+      "manifest_sha256": "28c83d2a90313a56d97fa00097fca43248b0bc2471373747e3bcf1e3444b8144",
+      "dataset_sha256": "17e07d43c6ae3eef4c40140a466865153cdb9641c5272e8d04cf6cbc65dc27b3"
+    },
+    {
+      "path": "tasks/ct_poisson_lowdose/data/raw_data.npz",
+      "size": 3761718,
+      "manifest_sha256": "631d51212a46e6b56a47f8aae87f9894f71b24510d96d1e6425c8b30291d3e2d",
+      "dataset_sha256": "96cebbf96bb56a1e71ab696563a1b132f741fbf319e471abce8e4219931c0d4a"
+    },
+    {
+      "path": "tasks/mri_tv/evaluation/fixtures/solvers/output_tv_recon_sample0.npz",
+      "size": 1638682,
+      "manifest_sha256": "4161fa3bc2d86b496ba0d3cb79d84cd454e168cc894366c972c7b5b61a10bf38",
+      "dataset_sha256": "62d269fc805ced40b60273197b1754399803297a24d73ed4db36ea0974579a1c"
+    }
+  ]
+}
