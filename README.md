@@ -2,7 +2,7 @@
 
 科学编程题集与论文资料库。收录公开基准的题面、参考解、测试或参考结果，并记录每套数据的来源和版本。
 
-[实验进展](experiments/README.md) · [50 条需求的 DeepSeek 出题与需求复核](experiments/2026-12-14-query50/README.md)
+[实验记录](experiments/README.md) · [离线查题与下载得分](experiments/browse.html)
 
 ## 基准数据
 

@@ -2,18 +2,19 @@
 
 import argparse
 import ast
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 import os
-from pathlib import Path
 import re
 import sys
 import tempfile
 import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.error import HTTPError
 
+import archive as book
 from grade import assess, make_prompt, parse_review, run_public, validate_hidden
 
 HERE = Path(__file__).resolve().parent
@@ -302,7 +303,7 @@ def process(image, case):
 
 def records():
     """Read the compact bundle as JSON. Do not execute HTML, JavaScript or model output."""
-    page = (REPORT / "browse.html").read_text(encoding="utf-8")
+    page = book.read_text(REPORT / "browse.html")
     payload = page.split('<script type="application/json" id="data">', 1)[1].split("</script>", 1)[0]
     return json.loads(payload)
 
@@ -341,7 +342,7 @@ def replay(item, image):
 
 
 def summarize(items):
-    with (REPORT / "scores.csv").open(encoding="utf-8-sig", newline="") as f:
+    with book.csv_stream(REPORT / "scores.csv") as f:
         table = {r["case"]: r for r in csv.DictReader(f)}
     assert len(table) == len(items) == len({item["case"] for item in items}) == 100
     assert set(Counter(item["id"] for item in items).values()) == {2}

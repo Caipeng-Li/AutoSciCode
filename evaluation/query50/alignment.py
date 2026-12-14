@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from random import Random
 
+import archive as book
 import run
 
 REPORT = run.ROOT / "experiments/2026-12-14-alignment"
@@ -743,12 +744,12 @@ def publish(out, dest, template):
 
 
 def check_bundle(dest=REPORT):
-    page = (dest / "browse.html").read_text(encoding="utf-8")
+    page = book.read_text(dest / "browse.html")
     before, tail = page.split(TEMPLATE_TAG, 1)
     raw, after = tail.split("</script>", 1)
     bundle = json.loads(raw)
     rows = bundle["rows"]
-    with (dest / "scores.csv").open(encoding="utf-8-sig", newline="") as f:
+    with book.csv_stream(dest / "scores.csv") as f:
         assert list(csv.DictReader(f)) == list(flat_rows(rows))
     seen = {r["key"]: r for r in rows}
     assert len(seen) == len(rows) == 100 + 4 * len(ADDITIONS) + len(CONTROLS)
